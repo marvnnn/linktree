@@ -1,0 +1,274 @@
+/* Paleta tirada do banner e do logo do canal */
+:root {
+  --fundo: #161411;
+  --carta: #211e19;
+  --carta-hover: #2a2620;
+  --borda: #34302a;
+  --marfim: #f3f1ec;
+  --cinza: #a39d93;
+  --ouro: #e6bf5a;
+  --ouro-hover: #efcb6e;
+  --tinta: #1c1913;
+  --livro: #a88865;
+
+  /* selos de lance */
+  --brilhante: #1fada4;
+  --otimo: #5b8fc4;
+  --melhor: #6fb33f;
+  --bom: #8fbf6b;
+  --imprecisao: #f2c22e;
+  --erro: #f59a3c;
+  --capivarada: #e8412f;
+
+  --fonte: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--fonte);
+  background: var(--fundo);
+  color: var(--marfim);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: min(100% - 2.5rem, 30rem);
+  margin-inline: auto;
+  padding: 2.75rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Topo ---------- */
+.perfil { text-align: center; }
+
+.cenas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.cena {
+  position: relative;
+  width: 3.6rem;
+  aspect-ratio: 222 / 377;
+  border-radius: 8px;
+  border: 2px solid var(--borda);
+  overflow: hidden;
+  flex: none;
+}
+.cena img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cena:nth-child(1), .cena:nth-child(5) { opacity: 0.55; transform: scale(0.88); }
+
+.logo {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  margin-inline: 0.5rem;
+  box-shadow: 0 0 0 3px var(--fundo), 0 0 0 5px var(--livro);
+  flex: none;
+}
+
+/* identidade do banner: legenda espaçada + título pesado em caixa alta */
+.frase, .chamada {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.frase { color: var(--cinza); }
+@media (max-width: 420px) {
+  .frase, .chamada { font-size: 0.66rem; letter-spacing: 0.16em; }
+}
+.chamada { color: var(--ouro); margin-top: 0.9rem; }
+
+h1 {
+  margin-top: 0.6rem;
+  font-weight: 900;
+  font-size: clamp(2.3rem, 11vw, 3.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+h1 span { display: block; }
+h1 .ouro { color: var(--ouro); }
+
+/* barra de avaliação, como no banner */
+.avaliacao {
+  position: relative;
+  height: 1.05rem;
+  margin: 1.25rem auto 0;
+  max-width: 20rem;
+  border-radius: 99px;
+  background: #3a362f;
+  overflow: hidden;
+}
+.barra {
+  height: 100%;
+  width: 72%;
+  background: var(--marfim);
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  padding-left: 0.65rem;
+  animation: avaliar 1.1s 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+.avaliacao span {
+  font-size: 0.62rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--tinta);
+}
+.avaliacao .zero {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cinza);
+}
+@keyframes avaliar { from { width: 18%; } }
+
+/* ---------- Selos ---------- */
+.selo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #fff;
+  background: var(--cinza);
+}
+.selo svg { width: 58%; height: 58%; }
+.s-livro { background: var(--livro); }
+.s-brilhante { background: var(--brilhante); }
+.s-otimo { background: var(--otimo); }
+.s-melhor { background: var(--melhor); }
+.s-bom { background: var(--bom); }
+.s-imprecisao { background: var(--imprecisao); }
+.s-erro { background: var(--erro); }
+.s-capivarada { background: var(--capivarada); }
+
+/* ---------- Links ---------- */
+.lances {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 2.25rem;
+}
+
+.lance {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.85rem 1.1rem 0.85rem 0.85rem;
+  border-radius: 12px;
+  background: var(--carta);
+  border: 2px solid var(--borda);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.lance:hover { background: var(--carta-hover); border-color: #4a443b; transform: translateY(-2px); }
+.lance:active { transform: translateY(0); }
+.lance:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+
+.lance .selo { width: 2.6rem; height: 2.6rem; font-size: 1.05rem; }
+
+.textos { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.titulo { font-weight: 700; font-size: 1.02rem; line-height: 1.3; }
+.descricao { color: var(--cinza); font-size: 0.86rem; margin-top: 0.1rem; overflow-wrap: anywhere; }
+
+/* o link principal em dourado, como "COMO XADREZ" no banner */
+.destaque {
+  background: var(--ouro);
+  border-color: var(--ouro);
+  color: var(--tinta);
+  padding-block: 1.1rem;
+}
+.destaque:hover { background: var(--ouro-hover); border-color: var(--ouro-hover); }
+.destaque .selo { width: 2.9rem; height: 2.9rem; box-shadow: 0 0 0 3px rgba(28, 25, 19, 0.12); }
+.destaque .titulo { font-weight: 900; font-size: 1.08rem; }
+.destaque .descricao { color: rgba(28, 25, 19, 0.72); }
+.destaque:focus-visible { outline-color: var(--marfim); }
+
+/* ---------- Lojinha ---------- */
+.loja { margin-top: 2.5rem; }
+.loja h2 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+.produtos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+/* um produto só: cartão centralizado */
+.produtos li:only-child { grid-column: 1 / -1; width: calc(50% - 0.35rem); margin-inline: auto; }
+.produto {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.6rem 0.6rem 0.8rem;
+  border-radius: 12px;
+  background: var(--carta);
+  border: 2px solid var(--borda);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.produto:hover { background: var(--carta-hover); border-color: #4a443b; }
+.produto:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+.produto-foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-bottom: 0.65rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--borda);
+  color: var(--livro);
+}
+.produto-foto img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.produto-foto svg { width: 50%; height: 50%; }
+.produto-nome { font-weight: 700; font-size: 0.95rem; line-height: 1.3; overflow-wrap: anywhere; }
+.produto-loja { margin-top: auto; padding-top: 0.25rem; color: var(--cinza); font-size: 0.8rem; }
+.aviso { margin-top: 0.9rem; text-align: center; text-wrap: balance; color: var(--cinza); font-size: 0.8rem; }
+
+/* ---------- Rodapé ---------- */
+.rodape { margin-top: auto; padding-top: 2.75rem; }
+.redes { list-style: none; display: flex; justify-content: center; gap: 0.5rem; }
+.redes a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: var(--cinza);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.redes a:hover { color: var(--marfim); background: var(--carta); }
+.redes a:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.redes svg { width: 1.3rem; height: 1.3rem; }
+
+@media (max-width: 380px) {
+  .cena:nth-child(1), .cena:nth-child(5) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
