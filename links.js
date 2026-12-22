@@ -65,22 +65,26 @@ const PRODUTOS = [
     nome: "Tabuleiros e peças de xadrez",
     loja: "Shopee",
     url: "https://s.shopee.com.br/5qAhxbX5Hh",
+    foto: "img/produto-xadrez.jpg",
   },
   {
-    nome: "Miniaturas",
+    nome: "Miniaturas de Breaking Bad",
     loja: "Shopee",
     url: "https://s.shopee.com.br/1W1inkBtpV",
+    foto: "img/produto-miniaturas.jpg",
   },
   {
     nome: "Caneca de mentalista",
     loja: "Shopee",
     url: "https://s.shopee.com.br/LplPo2QYj",
+    foto: "img/produto-caneca-mentalista.jpg",
   },
-  {
-    nome: "Cartão do Saul",
-    loja: "Shopee",
-    url: "https://s.shopee.com.br/2LapnWKGbO",
-  },
+  // Escondido em 22/12/2026: a Shopee responde "O produto não existe".
+  // {
+  //   nome: "Cartão do Saul",
+  //   loja: "Shopee",
+  //   url: "https://s.shopee.com.br/2LapnWKGbO",
+  // },
 ];
 
 // Ícones das redes no rodapé. Apague a linha da rede que não usar.
