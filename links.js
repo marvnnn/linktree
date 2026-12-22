@@ -71,6 +71,11 @@ const PRODUTOS = [
     loja: "Shopee",
     url: "https://s.shopee.com.br/1W1inkBtpV",
   },
+  {
+    nome: "Caneca de mentalista",
+    loja: "Shopee",
+    url: "https://s.shopee.com.br/LplPo2QYj",
+  },
 ];
 
 // Ícones das redes no rodapé. Apague a linha da rede que não usar.
