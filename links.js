@@ -76,6 +76,11 @@ const PRODUTOS = [
     loja: "Shopee",
     url: "https://s.shopee.com.br/LplPo2QYj",
   },
+  {
+    nome: "Cartão do Saul",
+    loja: "Shopee",
+    url: "https://s.shopee.com.br/2LapnWKGbO",
+  },
 ];
 
 // Ícones das redes no rodapé. Apague a linha da rede que não usar.
